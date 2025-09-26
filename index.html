@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a74da">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Portfolio.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Samuel Notario Sáez">
+  <meta property="og:description" content="Portfolio profesional con proyectos, experiencia y formulario de contacto.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="preview.png">
+  <meta property="og:url" content="https://tusitio.example.com/">
+  <title>Portfolio - Tu Nombre</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    /* Reset muy ligero */
+    :root{
+      --accent:#0a74da;
+      --muted:#666;
+      --bg: #f3f4f6;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html { scroll-behavior:smooth; }
+    body{
+      margin:0;
+      background:linear-gradient(180deg, rgba(243,244,246,1), rgba(233,236,239,1));
+      color:#111;
+      line-height:1.5;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:16px;
+      box-shadow: 0 6px 30px rgba(10,10,20,0.08);
+      overflow:hidden;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px 28px;
+      background:linear-gradient(90deg,#ffffff, #f7fbff);
+      border-bottom:1px solid #e6eefb;
+    }
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .brand img{ width:56px; height:56px; border-radius:10px; object-fit:cover; display:block; }
+    .brand h1{ margin:0; font-size:1.1rem; }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      margin-left:14px;
+      font-weight:600;
+      padding:6px 8px;
+      border-radius:8px;
+    }
+    nav a:hover, nav a:focus{ color:var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(10,116,218,0.12); }
+
+    main{ padding:28px; display:grid; gap:24px; grid-template-columns: 1fr 320px; }
+    @media (max-width:900px){ main{ grid-template-columns: 1fr; } .sidebar{ order:2 } }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(10,116,218,0.04), transparent);
+      padding:18px;
+      border-radius:12px;
+    }
+    .hero p.lead{ margin:8px 0 0; color:var(--muted); }
+
+    section.card{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      border:1px solid #eef6ff;
+    }
+
+    .experiencia ul{ padding-left:1.2rem; }
+    .projects article{ padding:12px; border-radius:10px; border:1px solid #f1f5f9; margin-bottom:10px; background: #fff; }
+
+    .sidebar{ padding:18px; display:flex; flex-direction:column; gap:16px; }
+
+    /* Form */
+    form fieldset{ border:1px dashed #e8eef8; padding:12px; border-radius:8px; }
+    label{ display:block; font-size:.95rem; margin-bottom:6px; color:#123; }
+    input[type="text"], input[type="email"], select, textarea, input[list]{
+      width:100%; padding:10px; border-radius:8px; border:1px solid #d6e6fb; background:#fbfdff;
+    }
+    .small{ font-size:.85rem; color:var(--muted) }
+
+    footer{ padding:14px 28px; background:#fbfdff; border-top:1px solid #eef6ff; text-align:center; color:var(--muted) }
+
+    .kbd { font-family:monospace; background:#f5f7fb; padding:2px 6px; border-radius:6px; font-size:.85rem; }
+
+    /* Responsive media wrapper (for iframe/youtube) */
+    .media-wrap{ width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:10px; border:1px solid #e8eef8; }
+
+    .actions{ display:flex; gap:8px; margin-top:12px; }
+    button{ background:var(--accent); color:white; border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; }
+    button.secondary{ background:#eef6ff; color:var(--accent); }
+    button:focus{ box-shadow:0 0 0 4px rgba(10,116,218,0.12); outline:0; }
+
+    /* small helpers */
+    .muted{ color:var(--muted); font-size:.95rem; }
+    .tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .tag{ background:#f1f7ff; color:var(--accent); padding:6px 8px; border-radius:999px; font-size:.85rem; }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header>
+      <div class="brand">
+        <!-- Ajusté el tamaño de la imagen, porque 8000x80000 era demasiado grande -->
+        <img src="Samuel.png" alt="Foto de Samuel Notario Sáez" width="200" height="200">
+        <div>
+          <h1>Samuel Notario Sáez</h1>
+          <div class="small">Ingeniero de Software</div>
+          <div class="muted">0 años de experiencia</div>
+          <div class="muted">Buscando intentar aumentar mis conocimientos</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://www.linkedin.com/feed" target="_blank" rel="noreferrer noopener">Linkedln</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- contenido principal -->
+      <div>
+        <section class="hero card" aria-labelledby="bienvenido">
+          <header><h2 id="bienvenido">Samuel Notario Sáez</h2></header>
+          <p class="lead"><strong>Ingeniero de Software</strong></p>
+          <p class="lead">1 años de experiencia en desarrollo web y aplicaciones.</p>
+          <p class="muted">Especializado en HTML, smallTalk, python y C++.</p>
+          <p class="muted">Le mostrare Mis Proyectos y mi Experiencia más abajo.</p>
+          <div class="tags" aria-hidden="true">
+            <span class="tag">HTML</span><span class="tag">SmallTalk</span><span class="tag">JavaScript</span><span class="tag">C++</span>
+          </div>
+        </section>
+
+        <section id="experiencia" class="card experiencia" aria-labelledby="experiencia-title">
+          <header><h2 id="experiencia-title">Experiencia</h2></header>
+          <ul>
+            <li><strong>Visever Señalizacion</strong> — Desarrollador front-end (2020–2021)</li>
+            <li><strong>Visever Pintura</strong> — Desarrollador Back-end (2021-2022)</li>
+          </ul>
+        </section>
+
+        <section id="proyectos" class="card projects" aria-labelledby="proyectos-title">
+          <header><h2 id="proyectos-title">Proyectos realizados</h2></header>
+
+          <article aria-labelledby="p1">
+            <header><h3 id="p1">Visever</h3></header>
+            <p>Desarrollo de un sitio Web para Clientes.</p>
+            <a href="https://www.visever.com" target="_blank" rel="noopener noreferrer">Ver Página Web</a>
+            <footer><small>Tecnologías: HTML,JavaScript</small></footer>
+
+            <div style="margin-top:12px">
+            <h4>Video demostración</h4>
+            <div class="media-wrap">
+            <iframe title="Video Visever" style="width:100%; height:100%; border:0;" 
+              src="Visever.mp4" 
+              allowfullscreen loading="lazy"></iframe>
+            </div>
+            </div>
+          </article>
+
+        </section>
+
+        <section class="card" aria-labelledby="faq">
+          <header><h2 id="faq">Preguntas frecuentes</h2></header>
+          <details>
+            <summary>¿Cómo contactar?</summary>
+            <p>Usa el formulario de contacto o envía un email a <a href="mailto:tu@ejemplo.com">samuelnotario100@gmail.com</a></p>
+          </details>
+          <details>
+            <summary>¿Qué tecnologías dominas?</summary>
+            <p>HTML, CSS, JavaScript, C++,SQL.</p>
+          </details>
+        </section>
+
+        <!-- multimedia local / remoto -->
+        <section class="card" aria-labelledby="multimedia">
+          <header><h2 id="multimedia">Multimedia</h2></header>
+          <p class="small">Video de ejemplo (remoto). Prueba los atributos controls, muted, loop si quieres.</p>
+          <video controls width="100%" src="https://filesamples.com/samples/video/mp4/sample_960x400_ocean_with_audio.mp4" poster="poster.jpg">Tu navegador no soporta video.</video>
+        </section>
+
+      </div>
+
+      <!-- sidebar -->
+      <aside class="sidebar" role="complementary" aria-label="Barra lateral">
+        <section class="card">
+          <h3>Tecnologías favoritas</h3>
+          <ol>
+            <li>HTML</li>
+            <li>JavaScript</li>
+            <li>CSS</li>
+            <li>SQL</li>
+          </ol>
+        </section>
+
+        <section class="card">
+          <h3>Contacto rápido</h3>
+          <form id="contactForm" method="post" action="#" novalidate aria-labelledby="contacto">
+            <fieldset>
+              <legend>Información personal</legend>
+
+              <label for="name">Nombre:</label>
+              <input type="text" id="name" name="name" placeholder="Tu Nombre" required>
+
+              <label for="em">Email:</label>
+              <input type="email" id="em" name="email" placeholder="a@a.es" required>
+
+              <div style="margin-top:8px">
+                <label for="why">¿Sobre qué quieres contactar?</label>
+                <select name="why" id="why">
+                  <option value="1">Trabajo</option>
+                  <option value="2">Consulta</option>
+                  <option value="3">Otros</option>
+                </select>
+              </div>
+
+              <div style="margin-top:8px">
+                <label for="lang">¿Qué lenguaje necesitas?</label>
+                <input list="lang" id="lang" name="lang" placeholder="Elige o escribe">
+                <datalist id="lang">
+                  <option value="JavaScript"></option>
+                  <option value="Python"></option>
+                  <option value="C++"></option>
+                  <option value="HTML"></option>
+                </datalist>
+              </div>
+
+              <div style="margin-top:8px">
+                <label for="terms"><input id="terms" name="terms" type="checkbox" required> Acepto los términos</label>
+              </div>
+
+              <div class="actions">
+                <button type="submit">Enviar contacto</button>
+                <button type="button" class="secondary" id="openModal">Ver más</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="card">
+          <h3>Enlaces</h3>
+          <p class="small"><a href="#proyectos">Ver proyectos</a> • <a href="#experiencia">Ver experiencia</a></p>
+        </section>
+
+      </aside>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Samuel Notario Sáez • <span class="muted">Ejemplo de Portfolio</span></p>
+    </footer>
+  </div>
+
+  <!-- dialog modal nativo -->
+  <dialog id="modal">
+    <h2>Más información</h2>
+    <p>Este modal es nativo (&lt;dialog&gt;). Puedes cerrarlo con el botón o con ESC.</p>
+    <button id="cerrar">Cerrar</button>
+  </dialog>
+
+  <script>
+    // small progressive JS: form handling, dialog, year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // dialog controls
+    const modal = document.getElementById('modal');
+    const openModalBtn = document.getElementById('openModal');
+    const closeModalBtn = document.getElementById('cerrar');
+
+    openModalBtn.addEventListener('click', () => {
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        // fallback: alert
+        alert('Más información: Tu Nombre — Ingeniero/a de Software');
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => modal.close());
+
+    // accessible form validation (progressive enhancement)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        // focus first invalid
+        const invalid = form.querySelector(':invalid');
+        if (invalid) invalid.focus();
+        alert('Por favor, completa los campos requeridos.');
+      } else {
+        // aquí normalmente enviarías el formulario
+        e.preventDefault();
+        alert('Formulario enviado (simulado). Gracias, ' + (form.name.value || ''));
+        form.reset();
+      }
+    });
+
+    // close dialog with ESC
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && modal.open) modal.close();
+    });
+  </script>
+</body>
+</html>
